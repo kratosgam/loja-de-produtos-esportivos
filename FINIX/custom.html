@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <!-- Definindo a codificação de caracteres como UTF-8 para suportar acentuação e caracteres especiais -->
+    <meta charset="UTF-8">
+    <!-- Definindo que a página será responsiva, ou seja, será ajustada conforme a tela do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Definindo o título da página, que aparecerá na aba do navegador -->
+    <title>strondermonster - Suplementos Exclusivos</title>
+    
+    <style>
+        /* Estilos Gerais */
+        body {
+            font-family: 'Arial', sans-serif; /* Definindo a fonte padrão para a página */
+            margin: 0; /* Removendo a margem padrão do corpo da página */
+            padding: 0; /* Removendo o padding padrão do corpo da página */
+            background-color: #333; /* Cor de fundo da página (um tom escuro) */
+            color: #fff; /* Cor do texto em branco */
+            text-align: center; /* Centralizando o texto na página */
+        }
+
+        header {
+            background-color: #444; /* Cor de fundo do cabeçalho */
+            padding: 20px 0; /* Espaçamento interno do cabeçalho */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); /* Sombra ao redor do cabeçalho para efeito de profundidade */
+            position: relative; /* Para permitir o uso de posicionamento absoluto no conteúdo interno */
+        }
+
+        header h1 {
+            font-size: 2.5em; /* Tamanho grande para o título */
+            font-weight: bold; /* Tornando o título em negrito */
+            letter-spacing: 2px; /* Espaçamento entre as letras */
+            color: #f4c430; /* Cor amarela para o título */
+            text-shadow: 0 2px 5px rgba(255, 215, 0, 0.7); /* Sombras para o título, criando um efeito de brilho */
+            z-index: 1; /* Garantindo que o título fique acima de outros elementos dentro do cabeçalho */
+        }
+
+        header p {
+            font-size: 1.2em; /* Tamanho do texto abaixo do título */
+            color: #ddd; /* Cor cinza claro para o texto */
+            z-index: 1; /* Garantindo que o texto fique acima da imagem de fundo */
+        }
+
+        header img {
+            position: absolute; /* A imagem será posicionada absolutamente dentro do cabeçalho */
+            top: 0;
+            left: 0;
+            width: 100%; /* A imagem ocupa toda a largura do cabeçalho */
+            height: 100%; /* A imagem ocupa toda a altura do cabeçalho */
+            object-fit: cover; /* A imagem é redimensionada de modo a cobrir o espaço, mantendo o aspecto */
+            opacity: 0.2; /* A imagem tem transparência para não competir com o conteúdo */
+            z-index: 0; /* Colocando a imagem atrás do texto */
+        }
+
+        main {
+            padding: 20px; /* Espaçamento interno do conteúdo principal */
+            max-width: 800px; /* Definindo a largura máxima do conteúdo */
+            margin: 0 auto; /* Centralizando o conteúdo na página */
+        }
+
+        .product {
+            display: flex; /* Usando o modelo de layout flexbox para os itens */
+            align-items: center; /* Alinhando os itens verticalmente ao centro */
+            background: rgba(255, 255, 255, 0.1); /* Fundo semitransparente para cada produto */
+            padding: 15px; /* Espaçamento interno do produto */
+            margin-bottom: 20px; /* Espaçamento entre os produtos */
+            border-radius: 10px; /* Bordas arredondadas para um estilo mais suave */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); /* Sombra ao redor dos produtos */
+            transition: transform 0.3s ease, box-shadow 0.3s ease; /* Efeito suave para mudanças de estilo */
+            text-align: left; /* Alinhando o conteúdo do produto à esquerda */
+        }
+
+        .product:hover {
+            transform: translateY(-5px); /* Efeito de elevação quando o produto é hoverado (movido para cima) */
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6); /* Aumentando a sombra quando o item é hoverado */
+        }
+
+        .product img {
+            width: 100px; /* Definindo a largura da imagem do produto */
+            height: auto; /* Ajustando a altura da imagem de forma proporcional */
+            border-radius: 10px; /* Bordas arredondadas para a imagem */
+            margin-right: 15px; /* Espaçamento à direita da imagem */
+        }
+
+        .product h2 {
+            font-size: 1.5em; /* Tamanho da fonte do título do produto */
+            color: #f4c430; /* Cor amarela para o título */
+            margin: 0 0 10px; /* Margin para o título */
+        }
+
+        .product p {
+            font-size: 1em; /* Tamanho do texto da descrição do produto */
+            line-height: 1.5; /* Aumentando o espaçamento entre linhas para melhor legibilidade */
+            color: #ddd; /* Cor cinza claro para o texto */
+            margin: 0; /* Removendo a margem padrão */
+        }
+
+        .product .actions {
+            margin-top: 10px; /* Espaço acima dos botões de ação */
+        }
+
+        .product button {
+            background-color: #f4c430; /* Cor de fundo amarela para os botões */
+            color: #333; /* Cor do texto dos botões */
+            border: none; /* Sem borda */
+            padding: 10px 15px; /* Definindo o padding do botão */
+            border-radius: 5px; /* Bordas arredondadas */
+            font-size: 1em; /* Tamanho da fonte do botão */
+            cursor: pointer; /* Cursor de ponteiro ao passar sobre o botão */
+            margin: 5px; /* Espaçamento entre os botões */
+            transition: background-color 0.3s ease; /* Efeito suave ao mudar a cor de fundo */
+        }
+
+        .product button:hover {
+            background-color: #ffd700; /* Cor de fundo mais clara ao passar o mouse sobre o botão */
+        }
+
+        footer {
+            background-color: #444; /* Cor de fundo do rodapé */
+            text-align: center; /* Centralizando o texto */
+            padding: 10px 0; /* Espaçamento interno do rodapé */
+            color: #777; /* Cor do texto do rodapé */
+            font-size: 0.9em; /* Tamanho da fonte no rodapé */
+        }
+
+        footer a {
+            color: #f4c430; /* Cor amarela para os links */
+            text-decoration: none; /* Removendo o sublinhado dos links */
+            font-weight: bold; /* Tornando os links em negrito */
+        }
+
+        footer a:hover {
+            text-decoration: underline; /* Sublinhando o link ao passar o mouse */
+        }
+
+        /* Estilos para os botões de zoom */
+        .zoom-buttons {
+            position: fixed; /* A posição dos botões será fixa na tela */
+            top: 50%; /* Posicionando os botões verticalmente no meio da tela */
+            right: 20px; /* Posicionando os botões 20px da borda direita */
+            transform: translateY(-50%); /* Ajustando o posicionamento para centralizar verticalmente */
+            display: flex; /* Usando flexbox para empilhar os botões */
+            flex-direction: column; /* Empilhando os botões verticalmente */
+            z-index: 1000; /* Garantindo que os botões fiquem sobre outros elementos */
+        }
+
+        .zoom-buttons button {
+            background-color: #f4c430; /* Cor de fundo amarela para os botões de zoom */
+            color: #333; /* Cor do texto do botão */
+            border: none; /* Sem borda */
+            padding: 10px 15px; /* Padding do botão */
+            margin: 5px; /* Espaçamento entre os botões */
+            border-radius: 5px; /* Bordas arredondadas */
+            cursor: pointer; /* Cursor de ponteiro ao passar sobre o botão */
+        }
+
+        .zoom-buttons button:hover {
+            background-color: #ffd700; /* Cor mais clara ao passar o mouse */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- Imagem de fundo do cabeçalho -->
+        <img src="suplementos2.jpg" alt="Imagem de Suplementos">
+        <h1>strondermonster - Suplementos Exclusivos</h1>
+        <p>Suplementos de alta qualidade para um estilo de vida saudável</p>
+    </header>
+
+    <main>
+        <!-- Exemplo de produto 1 -->
+        <div class="product">
+            <img src="whey.webp" alt="Proteína ProMax">
+            <div>
+                <h2>kit whey 1kg de morango, esculpa é garafa</h2>
+                <p>Preço: R$ 149,90</p>
+                <div class="actions">
+                    <button>Adicionar ao Carrinho</button>
+                    <button>Remover</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exemplo de produto 2 -->
+        <div class="product">
+            <img src="creatina.jpg" alt="Creatina Power">
+            <div>
+                <h2>Creatina Power</h2>
+                <p>Preço: R$ 89,90</p>
+                <div class="actions">
+                    <button>Adicionar ao Carrinho</button>
+                    <button>Remover</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Outros produtos... -->
+    </main>
+
+    <footer>
+        <p>&copy; strondermonster Suplementos. Todos os direitos reservados.</p>
+        <p><a href="#">Termos de Serviço</a> | <a href="#">Política de Privacidade</a></p>
+    </footer>
+
+    <!-- Botões de zoom -->
+    <div class="zoom-buttons">
+        <button onclick="zoomIn()">Aumentar</button>
+        <button onclick="zoomOut()">Diminuir</button>
+    </div>
+
+    <script>
+        // Variável para controlar o nível de zoom atual
+        let zoomLevel = 1;
+
+        /**
+         * Função para aumentar o zoom da página
+         */
+        function zoomIn() {
+            zoomLevel += 0.1;  // Aumenta o valor do zoom em 0.1
+            document.body.style.transform = scale(${zoomLevel});  // Aplica o zoom ao corpo da página
+        }
+
+        /**
+         * Função para diminuir o zoom da página
+         * Impede que o zoom seja menor que 50% da escala original
+         */
+        function zoomOut() {
+            zoomLevel -= 0.1;  // Diminui o valor do zoom em 0.1
+            if (zoomLevel < 0.5) zoomLevel = 0.5;  // Impede que o zoom vá abaixo de 50%
+            document.body.style.transform = scale(${zoomLevel});  // Aplica o novo zoom
+        }
+    </script>
+
+</body>
+</html>
